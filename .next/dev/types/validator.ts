@@ -92,6 +92,15 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
+// Validate ../../../app/sms-logs/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/sms-logs">> = Specific
+  const handler = {} as typeof import("../../../app/sms-logs/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../../app/api/alerts/[id]/route.ts
 {
   type __IsExpected<Specific extends RouteHandlerConfig<"/api/alerts/[id]">> = Specific
@@ -114,6 +123,15 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
 {
   type __IsExpected<Specific extends RouteHandlerConfig<"/api/facial-recognition">> = Specific
   const handler = {} as typeof import("../../../app/api/facial-recognition/route.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../app/api/sms-logs/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/sms-logs">> = Specific
+  const handler = {} as typeof import("../../../app/api/sms-logs/route.js")
   type __Check = __IsExpected<typeof handler>
   // @ts-ignore
   type __Unused = __Check

@@ -1,0 +1,3 @@
+{
+  "/api/sms-logs/route": "app/api/sms-logs/route.js"
+}

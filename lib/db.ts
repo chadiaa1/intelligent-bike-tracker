@@ -23,6 +23,13 @@ class MockDatabase {
   private owners: Map<string, FacialRecognitionOwner> = new Map();
   private users: Map<string, UserProfile> = new Map();
   private geofences: Map<string, GeofenceZone> = new Map();
+  private smsLogs: Array<{
+  id: string;
+  to: string;
+  message: string;
+  timestamp: string;
+  type: string;
+  }> = [];
   private simulators: Map<string, SensorDataSimulator> = new Map();
 
   constructor() {
@@ -134,6 +141,8 @@ class MockDatabase {
   // Tracker operations
   async getTracker(id: string): Promise<TrackerDevice | null> {
     return this.trackers.get(id) || null;
+
+  
   }
 
   async getAllTrackers(userId: string): Promise<TrackerDevice[]> {
@@ -284,6 +293,29 @@ class MockDatabase {
 
   getSimulator(trackerId: string): SensorDataSimulator | undefined {
     return this.simulators.get(trackerId);
+  }
+  async saveSMSLog(log: {
+  to: string;
+  message: string;
+  type: string;
+  }): Promise<void> {
+  this.smsLogs.push({
+    id: `sms-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+    ...log,
+    timestamp: new Date().toISOString(),
+  });
+  }
+
+  async getSMSLogs(): Promise<Array<{
+  id: string;
+  to: string;
+  message: string;
+  timestamp: string;
+  type: string;
+  }>> {
+  return this.smsLogs.sort(
+    (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
+  );
   }
 }
 

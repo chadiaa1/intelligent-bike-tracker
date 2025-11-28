@@ -128,6 +128,9 @@ export default function Header() {
               Tarifs
             </Link>
             <Button className="w-full mt-2 bg-teal-500 text-white hover:bg-teal-600">Commencer</Button>
+            <Link href="/sms-logs" className="text-slate-600 hover:text-teal-600 transition font-medium">
+            SMS Logs
+            </Link>
           </div>
         )}
       </div>
