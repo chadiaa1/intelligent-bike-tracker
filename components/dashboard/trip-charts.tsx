@@ -2,8 +2,7 @@
 
 import { Card } from "@/components/ui/card"
 import { BarChart3, TrendingUp } from "lucide-react"
-import { Bar, BarChart, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Line, LineChart } from "recharts"
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
+import { Bar, BarChart, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Line, LineChart, Tooltip } from "recharts"
 
 export default function TripCharts() {
   const weeklyData = [
@@ -39,25 +38,15 @@ export default function TripCharts() {
           </div>
         </div>
 
-        <ChartContainer
-          config={{
-            distance: {
-              label: "Distance (km)",
-              color: "hsl(173, 80%, 40%)",
-            },
-          }}
-          className="h-[200px]"
-        >
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={weeklyData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-              <XAxis dataKey="day" tick={{ fill: "#64748b", fontSize: 12 }} />
-              <YAxis tick={{ fill: "#64748b", fontSize: 12 }} />
-              <ChartTooltip content={<ChartTooltipContent />} />
-              <Bar dataKey="distance" fill="#14b8a6" radius={[8, 8, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </ChartContainer>
+        <ResponsiveContainer width="100%" height={200}>
+          <BarChart data={weeklyData}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+            <XAxis dataKey="day" tick={{ fill: "#64748b", fontSize: 12 }} />
+            <YAxis tick={{ fill: "#64748b", fontSize: 12 }} />
+            <Tooltip />
+            <Bar dataKey="distance" fill="#14b8a6" radius={[8, 8, 0, 0]} />
+          </BarChart>
+        </ResponsiveContainer>
       </Card>
 
       {/* Speed Chart */}
@@ -72,32 +61,22 @@ export default function TripCharts() {
           </div>
         </div>
 
-        <ChartContainer
-          config={{
-            speed: {
-              label: "Vitesse (km/h)",
-              color: "hsl(215, 20%, 45%)",
-            },
-          }}
-          className="h-[200px]"
-        >
-          <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={speedData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-              <XAxis dataKey="time" tick={{ fill: "#64748b", fontSize: 12 }} />
-              <YAxis tick={{ fill: "#64748b", fontSize: 12 }} />
-              <ChartTooltip content={<ChartTooltipContent />} />
-              <Line
-                type="monotone"
-                dataKey="speed"
-                stroke="#475569"
-                strokeWidth={3}
-                dot={{ fill: "#475569", r: 5 }}
-                activeDot={{ r: 7 }}
-              />
-            </LineChart>
-          </ResponsiveContainer>
-        </ChartContainer>
+        <ResponsiveContainer width="100%" height={200}>
+          <LineChart data={speedData}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+            <XAxis dataKey="time" tick={{ fill: "#64748b", fontSize: 12 }} />
+            <YAxis tick={{ fill: "#64748b", fontSize: 12 }} />
+            <Tooltip />
+            <Line
+              type="monotone"
+              dataKey="speed"
+              stroke="#475569"
+              strokeWidth={3}
+              dot={{ fill: "#475569", r: 5 }}
+              activeDot={{ r: 7 }}
+            />
+          </LineChart>
+        </ResponsiveContainer>
       </Card>
     </div>
   )

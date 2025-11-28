@@ -1,47 +1,24 @@
-import type React from "react"
-import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
-import "./globals.css"
-
-const _geist = Geist({ subsets: ["latin"] })
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import Header from "@/components/header";
+import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "BikeGuard - Intelligent Bike Anti-Theft Tracker",
-  description:
-    "Real-time GPS tracking and AI-powered theft detection. Protect your bike 24/7 with BikeGuard intelligent anti-theft system.",
-  generator: "v0.app",
-  icons: {
-    icon: [
-      {
-        url: "/icon-light-32x32.png",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/icon-dark-32x32.png",
-        media: "(prefers-color-scheme: dark)",
-      },
-      {
-        url: "/icon.svg",
-        type: "image/svg+xml",
-      },
-    ],
-    apple: "/apple-icon.png",
-  },
-}
+  title: "Intelligent Bike Tracker",
+  description: "Système antivol intelligent pour vélos",
+};
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+}: {
+  children: ReactNode;
+}) {
   return (
-    <html lang="en">
-      <body className={`font-sans antialiased bg-background text-foreground`}>
-        {children}
-        <Analytics />
+    <html lang="fr">
+      <body className="min-h-screen bg-background text-foreground">
+        <Header />
+        <main className="pt-16">{children}</main>
       </body>
     </html>
-  )
+  );
 }

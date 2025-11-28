@@ -1,0 +1,4 @@
+[00:00:01.029] Server  LOG      ✓ Ready in 702ms
+[00:00:06.820] Server  LOG      ○ Compiling / ...
+[00:00:11.919] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:01:17.915] Browser ERROR   uncaughtError: Error: Map container is being reused by another instance
