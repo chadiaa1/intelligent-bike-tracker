@@ -1,0 +1,16 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/alerts/page": "app/alerts/page.js",
+  "/api/alerts/[id]/route": "app/api/alerts/[id]/route.js",
+  "/api/alerts/route": "app/api/alerts/route.js",
+  "/api/facial-recognition/route": "app/api/facial-recognition/route.js",
+  "/api/sms-logs/route": "app/api/sms-logs/route.js",
+  "/api/tracker/[id]/route": "app/api/tracker/[id]/route.js",
+  "/api/trips/route": "app/api/trips/route.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/page": "app/page.js",
+  "/settings/facial-recognition/page": "app/settings/facial-recognition/page.js",
+  "/settings/page": "app/settings/page.js",
+  "/sms-logs/page": "app/sms-logs/page.js"
+}

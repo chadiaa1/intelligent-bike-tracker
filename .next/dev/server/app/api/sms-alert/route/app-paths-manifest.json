@@ -1,0 +1,3 @@
+{
+  "/api/sms-alert/route": "app/api/sms-alert/route.js"
+}

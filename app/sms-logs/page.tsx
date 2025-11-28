@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { MessageSquare, Phone, Clock, AlertTriangle } from "lucide-react";
+import { MessageSquare, Phone, Clock, AlertTriangle, RefreshCw } from "lucide-react";
 import Header from "@/components/header";
 
 
@@ -46,6 +46,76 @@ export default function SMSLogsPage() {
             </p>
           </div>
 
+          {/* Test Buttons */}
+          <div className="mb-6 flex gap-4">
+            <Button
+              onClick={async () => {
+                await fetch('/api/sms-alert', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    type: 'theft_attempt',
+                    trackerId: 'tracker-1',
+                    phoneNumber: '+212 6 12 34 56 78',
+                    location: 'Rabat, Maroc',
+                    confidence: 25,
+                  }),
+                });
+                fetchLogs();
+              }}
+              className="bg-red-500 hover:bg-red-600 text-white"
+            >
+              🚨 Tester SMS Vol
+            </Button>
+
+            <Button
+              onClick={async () => {
+                await fetch('/api/sms-alert', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    type: 'facial_recognition_failed',
+                    trackerId: 'tracker-1',
+                    phoneNumber: '+212 6 12 34 56 78',
+                    location: 'Rabat, Maroc',
+                    confidence: 25,
+                  }),
+                });
+                fetchLogs();
+              }}
+              className="bg-orange-500 hover:bg-orange-600 text-white"
+            >
+              ⚠️ Tester SMS Accès Refusé
+            </Button>
+
+            <Button
+              onClick={async () => {
+                await fetch('/api/sms-alert', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    type: 'access_granted',
+                    trackerId: 'tracker-1',
+                    phoneNumber: '+212 6 12 34 56 78',
+                    ownerName: 'Chadia EL AZZOUZI',
+                  }),
+                });
+                fetchLogs();
+              }}
+              className="bg-green-500 hover:bg-green-600 text-white"
+            >
+              ✅ Tester SMS Succès
+            </Button>
+
+            <Button
+              onClick={() => fetchLogs()}
+              variant="outline"
+            >
+              <RefreshCw className="h-4 w-4 mr-2" />
+              Actualiser
+            </Button>
+          </div>
+
           <div className="grid gap-6">
             {logs.length === 0 ? (
               <Card>
@@ -83,56 +153,6 @@ export default function SMSLogsPage() {
                       </Badge>
                     </div>
                   </CardHeader>
-                  // Après le titre, avant les logs
-<div className="mb-6 flex gap-4">
-  <Button
-    onClick={async () => {
-      await fetch('/api/sms-alert', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'facial_recognition_failed',
-          trackerId: 'tracker-1',
-          phoneNumber: '+212 6 12 34 56 78',
-          location: 'Rabat, Maroc',
-          confidence: 25,
-        }),
-      });
-      // Recharger les logs
-      fetchLogs();
-    }}
-    className="bg-red-500 hover:bg-red-600"
-  >
-    🚨 Tester SMS Vol
-  </Button>
-
-  <Button
-    onClick={async () => {
-      await fetch('/api/sms-alert', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'access_granted',
-          trackerId: 'tracker-1',
-          phoneNumber: '+212 6 12 34 56 78',
-          ownerName: 'Chadia EL AZZOUZI',
-        }),
-      });
-      fetchLogs();
-    }}
-    className="bg-green-500 hover:bg-green-600"
-  >
-    ✅ Tester SMS Succès
-  </Button>
-
-  <Button
-    onClick={() => fetchLogs()}
-    variant="outline"
-  >
-    <RefreshCw className="h-4 w-4 mr-2" />
-    Actualiser
-  </Button>
-</div>
                   <CardContent>
                     <div className="bg-slate-100 rounded-lg p-4 mb-4 font-mono text-sm whitespace-pre-wrap">
                       {log.message}

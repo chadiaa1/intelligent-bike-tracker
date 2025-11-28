@@ -14,6 +14,7 @@ import {
   generateMockTrips,
   generateMockAlerts,
 } from './simulator';
+import { smsService } from './sms-service';
 
 // In-memory database (in production, this would be PostgreSQL)
 class MockDatabase {
@@ -176,6 +177,22 @@ class MockDatabase {
   // Alert operations
   async createAlert(alert: Alert): Promise<Alert> {
     this.alerts.set(alert.id, alert);
+    
+    // Send SMS for critical alerts
+    if (alert.severity === 'critical' && alert.type === 'theft_attempt') {
+      const tracker = this.trackers.get(alert.trackerId);
+      if (tracker && tracker.owner.phone) {
+        const location = `${alert.location.latitude.toFixed(4)}, ${alert.location.longitude.toFixed(4)}`;
+        const confidence = alert.metadata?.confidence 
+          ? Math.round(alert.metadata.confidence * 100) 
+          : 85;
+        
+        // Send SMS asynchronously (don't wait for it)
+        smsService.sendTheftAlert(tracker.owner.phone, location, confidence)
+          .catch(err => console.error('Error sending SMS alert:', err));
+      }
+    }
+    
     return alert;
   }
 

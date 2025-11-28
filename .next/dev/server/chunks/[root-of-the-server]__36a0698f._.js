@@ -340,6 +340,7 @@ class MockDatabase {
     owners = new Map();
     users = new Map();
     geofences = new Map();
+    smsLogs = [];
     simulators = new Map();
     constructor(){
         this.initializeMockData();
@@ -550,6 +551,16 @@ class MockDatabase {
     }
     getSimulator(trackerId) {
         return this.simulators.get(trackerId);
+    }
+    async saveSMSLog(log) {
+        this.smsLogs.push({
+            id: `sms-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+            ...log,
+            timestamp: new Date().toISOString()
+        });
+    }
+    async getSMSLogs() {
+        return this.smsLogs.sort((a, b)=>new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
     }
 }
 const db = new MockDatabase();
