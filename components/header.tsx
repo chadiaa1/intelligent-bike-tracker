@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Menu, X, Bell, Settings, User, LogOut, AlertCircle, Moon, Sun } from "lucide-react"
+import { Menu, X, Bell, Settings, User, LogOut, AlertCircle, Moon, Sun, MessageSquare } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { useTheme } from "next-themes"
@@ -42,6 +42,9 @@ export default function Header() {
             <Link href="/alerts" className="text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 transition font-medium">
               Alertes
             </Link>
+            <Link href="/sms-logs" className="text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 transition font-medium">
+              SMS Logs
+            </Link>
             <Link href="#pricing" className="text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 transition font-medium">
               Tarifs
             </Link>
@@ -79,6 +82,12 @@ export default function Header() {
               </Link>
             </Button>
 
+            <Button variant="ghost" size="icon" className="hover:bg-teal-50 dark:hover:bg-slate-800" asChild>
+              <Link href="/sms-logs">
+                <MessageSquare size={20} className="text-slate-700 dark:text-slate-300" />
+              </Link>
+            </Button>
+
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">
@@ -107,6 +116,12 @@ export default function Header() {
                   <Link href="/settings">
                     <Settings className="mr-2 h-4 w-4" />
                     Paramètres
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/sms-logs">
+                    <MessageSquare className="mr-2 h-4 w-4" />
+                    SMS Logs
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />

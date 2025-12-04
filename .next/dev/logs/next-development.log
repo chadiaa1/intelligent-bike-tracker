@@ -1,6 +1,14 @@
-[00:00:01.915] Server  LOG      ✓ Ready in 1184ms
-[00:00:11.150] Server  LOG      ○ Compiling / ...
-[00:00:29.532] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:37.164] Server  LOG      ○ Compiling /dashboard ...
-[00:00:48.048] Browser ERROR   uncaughtError: Error: Map container is being reused by another instance
-[00:00:51.861] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:01.467] Server  LOG      ✓ Ready in 977ms
+[00:00:14.551] Server  LOG      ○ Compiling / ...
+[00:00:28.462] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:28:37.253] Server  LOG     ╔════════════════════════════════════════╗
+[00:28:37.260] Server  LOG     ║       📱 SMS ENVOYÉ (SIMULATION)       ║
+[00:28:37.263] Server  LOG     ╚════════════════════════════════════════╝
+[00:28:37.266] Server  LOG     📞 À: "+212 6 12 34 56 78"
+[00:28:37.267] Server  LOG     📝 Message: "✅ BikeGuard\n\nAccès autorisé pour Chadia EL AZZOUZI\n🕐 14:35:29"
+[00:28:37.270] Server  LOG     ⚡ Priorité: "low"
+[00:28:37.273] Server  LOG     🕐 Heure: "14:35:29"
+[00:28:37.274] Server  LOG     ════════════════════════════════════════
+[00:29:26.117] Browser ERROR   uncaughtError: Error: Map container is being reused by another instance
+[00:29:30.436] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:43:59.067] Browser ERROR   Error fetching alerts: {}
